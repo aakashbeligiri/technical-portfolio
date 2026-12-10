@@ -1,0 +1,10 @@
+{
+  "employees": [
+    {"id":101,"name":"Morgan Lee","department":"Platform Engineering","title":"Software Engineer","status":"Active","hire":"2021-04-12","salary":108000},
+    {"id":102,"name":"Riley Chen","department":"Operations","title":"Operations Analyst","status":"Active","hire":"2022-08-03","salary":79000},
+    {"id":103,"name":"Jordan Patel","department":"Platform Engineering","title":"Database Engineer","status":"Active","hire":"2019-01-21","salary":121000},
+    {"id":104,"name":"Casey Rivera","department":"People Services","title":"HR Specialist","status":"Leave","hire":"2023-06-19","salary":72000},
+    {"id":105,"name":"Taylor Brooks","department":"Operations","title":"Reporting Analyst","status":"Active","hire":"2020-11-02","salary":86000},
+    {"id":106,"name":"Avery Kim","department":"People Services","title":"HR Analyst","status":"Active","hire":"2024-02-14","salary":75000}
+  ]
+}

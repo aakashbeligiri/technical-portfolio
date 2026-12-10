@@ -1,0 +1,5 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,EmploymentStatus,HireDate,AnnualSalary
+105,Taylor,Brooks,Operations,Reporting Analyst,Active,2020-11-02,86000
+105,Alex,Duplicate,Operations,Analyst,Active,2022-03-01,65000
+106,Avery,Kim,,HR Analyst,Active,2024-02-14,75000
+bad,Sam,Invalid,People Services,Coordinator,Active,not-a-date,unknown

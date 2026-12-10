@@ -1,0 +1,5 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,EmploymentStatus,HireDate,AnnualSalary
+101,Morgan,Lee,Platform Engineering,Software Engineer,Active,2021-04-12,108000
+102,Riley,Chen,Operations,Operations Analyst,Active,2022-08-03,79000
+103,Jordan,Patel,Platform Engineering,Database Engineer,Active,2019-01-21,121000
+104,Casey,Rivera,People Services,HR Specialist,Leave,2023-06-19,72000
