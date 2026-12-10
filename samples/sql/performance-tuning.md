@@ -1,10 +1,8 @@
-# SQL Server performance tuning exercise
+# SQL Server query tuning walkthrough
 
-## Symptom
+I tune SQL by comparing the actual execution plan, row estimates, logical reads, and CPU and elapsed time with representative parameters and data volumes. This synthetic employee search illustrates a common query-shape issue; it is not a measured production incident. The sample data is too small to produce meaningful performance results.
 
-An employee search slows as the table grows. This is a reproducible query-shape exercise, not a measured production incident. The sample dataset is too small to demonstrate meaningful timing differences.
-
-## Before
+## Original query shape
 
 ```sql
 DECLARE @Search nvarchar(100)=N'Morgan', @DepartmentId int=1;
@@ -15,9 +13,9 @@ WHERE DepartmentId=@DepartmentId
   AND YEAR(HireDate)=2021;
 ```
 
-Wrapping indexed columns in `CONCAT` and `YEAR`, and using a leading wildcard, generally prevents efficient index seeks for those predicates. Confirm the actual behavior in the target plan and workload.
+Applying `CONCAT` and `YEAR` to columns, along with a leading wildcard, can prevent efficient index seeks on those predicates. Confirm the impact in the target execution plan and workload.
 
-## After (when prefix matching fits the search requirement)
+## Revised query for prefix search
 
 ```sql
 DECLARE @FirstNamePrefix nvarchar(60)=N'Mor', @DepartmentId int=1;
@@ -29,7 +27,7 @@ WHERE DepartmentId=@DepartmentId
   AND HireDate >= @StartDate AND HireDate < @EndDate;
 ```
 
-An index candidate for this query shape:
+One index candidate for this access pattern is:
 
 ```sql
 CREATE INDEX IX_Employee_Department_HireDate_FirstName
@@ -37,8 +35,8 @@ ON dbo.Employee(DepartmentId,HireDate,FirstName)
 INCLUDE(LastName);
 ```
 
-Index order depends on selectivity, sort needs, and competing workloads; test candidates instead of adding every suggested index. For arbitrary substring matching, consider a full-text or dedicated search design rather than claiming a normal B-tree solves `%term%` efficiently.
+Choose index order based on selectivity, sorting, and competing workloads. Test candidates rather than adding every suggested index. For arbitrary substring search, consider full-text search or another search design; a regular B-tree does not make `%term%` efficient.
 
-## Measurement
+## Measure and validate
 
-Capture actual plans and compare `SET STATISTICS IO ON; SET STATISTICS TIME ON;` results for representative volume and parameter values. Inspect seek/scan choices, estimated vs actual rows, key lookups, spills, warnings, memory grant, and plan stability. Record measurements before claiming improvement; this repository reports no actual timings or percentages.
+Run `SET STATISTICS IO ON; SET STATISTICS TIME ON;` with representative data and parameters. Compare actual plans, logical reads, CPU and elapsed time, estimated and actual rows, lookups, spills, warnings, memory grants, and plan stability. This project contains no measured timings or claimed improvement percentages.

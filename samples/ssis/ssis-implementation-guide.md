@@ -1,21 +1,21 @@
-# SSIS employee import implementation guide
+# SSIS employee import workflow
 
-This guide describes a real SSIS package build in Visual Studio with the SQL Server Integration Services Projects extension. No DTSX is included or claimed as tested.
+I use SSIS to move and validate data between enterprise systems. This guide outlines a CSV-to-SQL Server staging workflow; it is an implementation reference, not a package run. No DTSX package is included.
 
-## Flow
+## Data flow
 
-CSV Flat File Source → Data Conversion → Derived Column (trim and normalize) → Conditional Split (required fields / valid formats) → Lookup (department key) → staging destination. Route failures and lookup misses to an error table with source row, package execution id, column and error code. A final Execute SQL Task validates uniqueness and promotes the batch transactionally.
+CSV Flat File Source → Data Conversion → Derived Column (trim and normalize) → Conditional Split (required fields / valid formats) → Lookup (department key) → staging destination. Route conversion failures and lookup misses to a reject table with source row, execution id, column, and error code. An Execute SQL Task can validate uniqueness and promote a batch transactionally.
 
-## Data handling
+## Implementation
 
-1. Import `data/employees.csv` as valid records and `data/employees-invalid.csv` as a mixture of duplicate, missing department, and invalid type examples.
-2. Define staging columns as strings to avoid premature conversion failures. Retain source file and load batch id.
-3. Convert EmployeeId, HireDate, and AnnualSalary using explicit formats and redirect conversion errors.
-4. Trim text, normalize status, validate salary >= 0, and use a reference lookup for department.
-5. Split invalid rows to `EmployeeLoadReject`; match duplicates against target keys and within the batch.
-6. Load valid rows into staging. Promote with a transaction, logging counts and status in a package audit table.
-7. Configure SSIS Catalog environments and SQL Agent schedules for deployment; use least privilege and externalized connection settings.
+1. Load `data/employees.csv` for valid records and `data/employees-invalid.csv` for duplicate, missing department, and invalid type examples.
+2. Stage raw values as strings and retain source file and batch identifiers.
+3. Convert EmployeeId, HireDate, and AnnualSalary using explicit formats; redirect conversion errors.
+4. Trim text, normalize status, validate salary >= 0, and look up the department key.
+5. Route invalid rows to `EmployeeLoadReject`; detect duplicates against target keys and within the batch.
+6. Promote valid staging rows in a transaction. Log package status and row counts for reconciliation.
+7. Configure SSIS Catalog environments and SQL Agent schedules with least-privilege access and externalized connection settings.
 
-## Validation and operations
+## Operations
 
-Test empty files, quoted delimiters, encoding, malformed dates, duplicate ids, missing departments, database outage, and rerun behavior. Review SSISDB execution messages, reject counts, source-to-target reconciliation, and idempotency. The web page's validation button is only a browser simulation; it does not execute SSIS.
+Test empty files, quoted delimiters, encoding, malformed dates, duplicate IDs, missing departments, database outages, and reruns. Review SSISDB execution messages, reject counts, source-to-target totals, and idempotency. The web page's ETL interaction is a browser simulation; it does not execute SSIS. This workflow has not been run in an SSIS environment.

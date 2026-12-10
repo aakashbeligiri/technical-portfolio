@@ -1,49 +1,41 @@
 # Technical Portfolio
 
-A static, responsive portfolio by Aakash Beligiri, Senior .NET Developer. It highlights experience documented in the source resume and provides an independent Employee Management and Reporting System demonstration using fictional records.
+A responsive technical portfolio by Aakash Beligiri, Senior .NET Developer, with an independent Employee Management and Reporting System built around synthetic records.
 
 ## Run locally
 
-From this directory, run `./run-local.ps1`, then open `http://localhost:8000`. The included Node.js static server is used so browser clipboard features work. Run `./run-local.ps1` with Node.js installed. Python is an alternate; opening `index.html` directly can disable clipboard access under `file://`.
+Run `./run-local.ps1` from this folder with Node.js installed, then open `http://localhost:8000`. The included static server enables the browser clipboard feature. Python can also serve the site; opening `index.html` directly may disable clipboard access.
 
 ## Demonstration project
 
-The browser interface includes employee search and department filtering, salary rollups, an accessible registration form, an attendance report preview, and a simulated ETL validation interaction. These are client-side previews backed by synthetic data. They do not connect to SQL Server, SSRS, SSIS, or an ASP.NET API.
+The interactive site includes employee search and department filters, salary totals, an accessible form, attendance report preview, and ETL validation simulation. All employee records are synthetic. Browser interactions demonstrate client-side behavior and do not connect to SQL Server, SSRS, SSIS, or an ASP.NET service.
 
 ## SQL Server
 
-Open `samples/sql/employee-demo.sql` in SSMS and execute it in a disposable development instance. It creates `EmployeeDemo`, relational Department/Employee/Attendance tables, sample records, a parameterized paging procedure, a reporting view, attendance aggregation, ranking/window examples, SARGable date filters, indexes, and transaction error handling.
+Open `samples/sql/employee-demo.sql` in SSMS and run it in a disposable development instance. It creates the `EmployeeDemo` database, Department, Employee, and Attendance tables, sample rows, a parameterized paging procedure, a reporting view, attendance aggregation, ranking/window-function examples, SARGable date filters, indexes, and transaction error handling.
 
-The script requires permission to create a database and objects. Review it before running in any shared instance. Performance tuning is an exercise: run the before and after predicates with representative data, capture actual execution plans, and compare logical reads and CPU/elapsed time with `SET STATISTICS IO/TIME`. No execution timings or percentage improvements are claimed here.
+The script needs permission to create a database and objects. Review it before use in a shared environment. The tuning walkthrough compares query shapes and describes measuring actual plans, logical reads, and CPU/elapsed time with `SET STATISTICS IO/TIME`. The sample dataset is too small for meaningful performance measurements; no timings or improvement percentages are claimed.
 
 ## SSRS
 
-` samples/ssrs/` (see directory) contains a parameterized report dataset procedure and a sample RDL definition for a browser-independent report authoring starting point. The RDL has not been validated or deployed. Open it with Report Builder or Visual Studio with the Reporting Services Projects extension, configure a local shared data source, and verify dataset mapping, parameter types, rendering, export, and permissions in a test SSRS environment before deployment.
-
-The live page contains a clearly labeled browser report preview. It is not an SSRS runtime.
+`samples/ssrs/` includes a parameterized attendance dataset and an RDL starter. The RDL is XML-well-formed but has not been validated or deployed in SSRS. Open it with Report Builder or Visual Studio and the Reporting Services Projects extension, configure the shared data source, then verify parameter mapping, rendering, export, and permissions in a test environment. The website's report preview is browser-based and is not an SSRS runtime.
 
 ## SSIS
 
-`samples/ssis/ssis-implementation-guide.md` documents a Flat File Source to staging and validation flow. The CSVs in `data/` contain synthetic valid and invalid/duplicate rows. No DTSX package is included, and no SSIS execution is claimed. Build and test in Visual Studio with the SSIS Projects extension and a SQL Server/SSIS Catalog environment.
+`samples/ssis/ssis-implementation-guide.md` outlines a CSV-to-staging workflow with conversion, validation, lookup, reject handling, and transactional promotion. The CSVs contain synthetic valid and invalid examples. No DTSX package is included, and the workflow has not been executed in SSIS. Build and test it with the SSIS Projects extension and a SQL Server/SSIS Catalog environment.
 
 ## .NET and Azure DevOps
 
-`samples/dotnet/EmployeeEndpoints.cs` illustrates a minimal API endpoint contract, async repository dependency injection, and HTTP response behavior. It is a code sample, not a complete running service. `samples/devops/azure-pipelines.yml` demonstrates restore/build/test stages and requires adaptation to a real solution and test project.
+`samples/dotnet/EmployeeEndpoints.cs` shows an asynchronous minimal API endpoint using a repository dependency and standard HTTP responses. It is a focused code example, not a complete running service. `samples/devops/azure-pipelines.yml` demonstrates restore, build, and test steps; adapt it to a solution and test project.
 
 ## Accessibility
 
-The website uses semantic landmarks, heading hierarchy, a skip link, explicit labels, keyboard-operable controls, visible focus, table captions and scoped headers, and live status messages. The resume documents WCAG 2.1 AA work and JAWS validation in government applications. The portfolio itself has not been certified as conformant. Run axe or WAVE, test keyboard-only navigation, and verify with NVDA/JAWS. Review errors and responsive reflow manually.
+I have implemented WCAG 2.1 AA practices and performed manual JAWS testing for government applications. This site uses semantic landmarks, a skip link, labeled controls, keyboard-operable interactions, visible focus, table captions and headers, and status messages. I have not completed a full accessibility audit of the site and do not claim full WCAG conformance. For further review, test with axe or WAVE, navigate with the keyboard, and check screen-reader output with NVDA or JAWS.
 
-## Testing status and limitations
+## Validation status
 
-This is a static client-side demo. No live SQL Server, SSRS, SSIS, .NET service, or authenticated system is connected. No performance measurements, WCAG certification, RDL validation, or deployment testing is claimed. Browser interactions should be checked locally before sharing.
+The browser search, department filter, ETL preview, accessible form validation, and code-copy interaction have been checked locally. JavaScript syntax and local file delivery were checked. SQL execution, measured query performance, SSRS rendering, SSIS package execution, .NET service behavior, and full WCAG conformance have not been validated in their target environments.
 
 ## GitHub Pages
 
-1. Create a repository named `technical-portfolio` under the intended GitHub account.
-2. From this directory, initialize Git, commit the project, and push to the repository's default branch.
-3. In repository Settings → Pages, select deployment from the default branch and `/ (root)`.
-4. Wait for the Pages build to finish; verify the URL shown by GitHub Pages. Replace `GITHUB-USERNAME` with the actual account name.
-
-The original resume, contact details, and proprietary client code are not included. Confirm the repository owner and public visibility before publishing.
-
+The site is a static HTML, CSS, and JavaScript project and can be hosted from the repository root. In repository Settings → Pages, choose deployment from the `main` branch and `/ (root)`, then wait for the Pages build to complete. The repository does not include contact details or proprietary client code.
