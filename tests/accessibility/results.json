@@ -1,0 +1,51 @@
+{
+  "url": "http://127.0.0.1:8000/",
+  "generatedAtUtc": "2026-12-11T19:05:56.948Z",
+  "axeCoreVersion": "4.14.1",
+  "wcagTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "violations": [],
+    "passes": 28,
+    "incomplete": 0
+  },
+  "mobile": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "violations": [],
+    "passes": 29,
+    "incomplete": 0
+  },
+  "interactions": {
+    "skipLinkFocused": true,
+    "searchWorks": true,
+    "filterWorks": true,
+    "etlWorks": true,
+    "formFocusWorks": true,
+    "errorsAnnounced": true,
+    "ariaInvalidWorks": true,
+    "copyWorks": true,
+    "reflows": true
+  },
+  "downloads": {
+    "samples/sql/employee-benchmark-setup.sql": true,
+    "samples/ssrs/EmployeeDetails.rdl": true,
+    "samples/ssrs/DepartmentSalarySummary.rdl": true,
+    "samples/ssrs/AttendanceSummary.rdl": true,
+    "samples/dotnet/EmployeeDemo.Api/Program.cs": true,
+    "data/employees-rejected.csv": true
+  },
+  "localLinkCount": 29,
+  "brokenLocalLinks": [],
+  "browserErrors": []
+}

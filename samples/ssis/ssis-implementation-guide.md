@@ -13,7 +13,7 @@ CSV Flat File Source → Data Conversion → Derived Column (trim and normalize)
 3. Convert EmployeeId, HireDate, and AnnualSalary using explicit formats; redirect conversion errors.
 4. Trim text, normalize status, validate salary >= 0, and look up the department key.
 5. Route invalid rows to `EmployeeLoadReject`; detect duplicates against target keys and within the batch.
-6. Promote valid staging rows in a transaction. Log package status and row counts for reconciliation.
+6. Promote valid staging rows in a transaction. The SQL example stores batch counts, returns the original counts when an already successful batch is replayed, and allows a failed transaction batch to be retried after review.
 7. Configure SSIS Catalog environments and SQL Agent schedules with least-privilege access and externalized connection settings.
 
 ## Operations

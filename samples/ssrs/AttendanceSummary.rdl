@@ -1,20 +1,338 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
   <AutoRefresh>0</AutoRefresh>
-  <DataSources><DataSource Name="EmployeeDemo"><DataSourceReference>EmployeeDemo</DataSourceReference><rd:DataSourceID>2a35ed39-ef19-4e5c-89b7-c1aa45b6f286</rd:DataSourceID></DataSource></DataSources>
-  <DataSets><DataSet Name="Attendance"><Query><DataSourceName>EmployeeDemo</DataSourceName><QueryParameters><QueryParameter Name="@StartDate"><Value>=Parameters!StartDate.Value</Value></QueryParameter><QueryParameter Name="@EndDate"><Value>=Parameters!EndDate.Value</Value></QueryParameter><QueryParameter Name="@DepartmentId"><Value>=Parameters!DepartmentId.Value</Value></QueryParameter></QueryParameters><CommandType>StoredProcedure</CommandType><CommandText>dbo.Report_AttendanceSummary</CommandText></Query><Fields><Field Name="EmployeeId"><DataField>EmployeeId</DataField></Field><Field Name="FirstName"><DataField>FirstName</DataField></Field><Field Name="LastName"><DataField>LastName</DataField></Field><Field Name="DepartmentName"><DataField>DepartmentName</DataField></Field><Field Name="PresentDays"><DataField>PresentDays</DataField></Field><Field Name="AbsentDays"><DataField>AbsentDays</DataField></Field><Field Name="RecordedDays"><DataField>RecordedDays</DataField></Field></Fields></DataSet></DataSets>
+  <DataSources>
+    <DataSource Name="EmployeeDemo">
+      <DataSourceReference>EmployeeDemo</DataSourceReference>
+      <DataSourceID xmlns="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">f2d67ca6-cfb5-4c15-aedc-e54a6563fbe3</DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="ReportData">
+      <Query>
+        <DataSourceName>EmployeeDemo</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@StartDate">
+            <Value>=Parameters!StartDate.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@EndDate">
+            <Value>=Parameters!EndDate.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@DepartmentId">
+            <Value>=Parameters!DepartmentId.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.Report_AttendanceSummary</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="EmployeeId">
+          <DataField>EmployeeId</DataField>
+        </Field>
+        <Field Name="FirstName">
+          <DataField>FirstName</DataField>
+        </Field>
+        <Field Name="LastName">
+          <DataField>LastName</DataField>
+        </Field>
+        <Field Name="DepartmentName">
+          <DataField>DepartmentName</DataField>
+        </Field>
+        <Field Name="PresentDays">
+          <DataField>PresentDays</DataField>
+        </Field>
+        <Field Name="AbsentDays">
+          <DataField>AbsentDays</DataField>
+        </Field>
+        <Field Name="RecordedDays">
+          <DataField>RecordedDays</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportParameters>
-    <ReportParameter Name="StartDate"><DataType>DateTime</DataType><Prompt>Start date</Prompt></ReportParameter>
-    <ReportParameter Name="EndDate"><DataType>DateTime</DataType><Prompt>End date</Prompt></ReportParameter>
-    <ReportParameter Name="DepartmentId"><DataType>Integer</DataType><Nullable>true</Nullable><Prompt>Department ID (optional)</Prompt></ReportParameter>
+    <ReportParameter Name="StartDate">
+      <DataType>DateTime</DataType>
+      <Prompt>Start date</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EndDate">
+      <DataType>DateTime</DataType>
+      <Prompt>End date</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DepartmentId">
+      <DataType>Integer</DataType>
+      <Nullable>true</Nullable>
+      <Prompt>Department ID (optional)</Prompt>
+    </ReportParameter>
   </ReportParameters>
-  <Body><ReportItems><Tablix Name="AttendanceTable"><TablixBody><TablixColumns><TablixColumn><Width>0.8in</Width></TablixColumn><TablixColumn><Width>1.5in</Width></TablixColumn><TablixColumn><Width>1.5in</Width></TablixColumn><TablixColumn><Width>0.8in</Width></TablixColumn><TablixColumn><Width>0.8in</Width></TablixColumn></TablixColumns><TablixRows>
-    <TablixRow><Height>0.28in</Height><TablixCells>
-      <TablixCell><CellContents><Textbox Name="hEmployee"><Value>Employee ID</Value><Style><FontWeight>Bold</FontWeight></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="hName"><Value>Employee</Value><Style><FontWeight>Bold</FontWeight></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="hDepartment"><Value>Department</Value><Style><FontWeight>Bold</FontWeight></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="hPresent"><Value>Present</Value><Style><FontWeight>Bold</FontWeight></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="hAbsent"><Value>Absent</Value><Style><FontWeight>Bold</FontWeight></Style></Textbox></CellContents></TablixCell>
-    </TablixCells></TablixRow>
-    <TablixRow><Height>0.25in</Height><TablixCells>
-      <TablixCell><CellContents><Textbox Name="EmployeeId"><Value>=Fields!EmployeeId.Value</Value></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="Employee"><Value>=Fields!FirstName.Value &amp; " " &amp; Fields!LastName.Value</Value></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="Department"><Value>=Fields!DepartmentName.Value</Value></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="Present"><Value>=Fields!PresentDays.Value</Value><Style><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="Absent"><Value>=Fields!AbsentDays.Value</Value><Style><TextAlign>Right</TextAlign></Style></Textbox></CellContents></TablixCell>
-    </TablixCells></TablixRow>
-  </TablixRows></TablixBody><TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy><TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage><KeepTogether>true</KeepTogether></TablixMember><TablixMember><Group Name="Details" /><TablixMembers><TablixMember><Group Name="DetailRow" /></TablixMember></TablixMembers></TablixMember></TablixMembers></TablixRowHierarchy><DataSetName>Attendance</DataSetName><Top>0.2in</Top><Left>0.2in</Left><Height>0.53in</Height><Width>5.4in</Width></Tablix></ReportItems><Height>1in</Height><Style /></Body>
-  <Width>6.5in</Width><Page><PageHeight>11in</PageHeight><PageWidth>8.5in</PageWidth><LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin><Style /></Page>
+  <Body>
+    <ReportItems>
+      <Textbox Name="ReportTitle">
+        <Value>Attendance Summary</Value>
+        <Top>0.1in</Top>
+        <Left>0.1in</Left>
+        <Height>0.35in</Height>
+        <Width>7in</Width>
+        <Style>
+          <Color>#142D4E</Color>
+          <FontSize>18pt</FontSize>
+          <FontWeight>Bold</FontWeight>
+        </Style>
+      </Textbox>
+      <Tablix Name="ReportTable">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>0.6in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.6in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.9in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.9in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.9in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.28in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderEmployeeId">
+                      <Value>ID</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderEmployee">
+                      <Value>Employee</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderPresent">
+                      <Value>Present</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderAbsent">
+                      <Value>Absent</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderRecorded">
+                      <Value>Recorded</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupLabel">
+                      <Value>=Fields!DepartmentName.Value</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank1">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank2">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank3">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank4">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.24in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailEmployeeId">
+                      <Value>=Fields!EmployeeId.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailEmployee">
+                      <Value>=Fields!FirstName.Value &amp; " " &amp; Fields!LastName.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailPresent">
+                      <Value>=Fields!PresentDays.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailAbsent">
+                      <Value>=Fields!AbsentDays.Value</Value>
+                      <Style>
+                        <Color>=IIF(Fields!AbsentDays.Value &gt; 0, "#9B1C1C", "#176B3A")</Color>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailRecorded">
+                      <Value>=Fields!RecordedDays.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+              <RepeatOnNewPage>true</RepeatOnNewPage>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="GroupDepartmentName">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!DepartmentName.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Details" />
+                </TablixMember>
+              </TablixMembers>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>ReportData</DataSetName>
+        <Top>0.55in</Top>
+        <Left>0.1in</Left>
+        <Height>0.77in</Height>
+        <Width>4.9in</Width>
+      </Tablix>
+    </ReportItems>
+    <Height>1.5in</Height>
+    <Style />
+  </Body>
+  <Width>7.5in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.5in</LeftMargin>
+    <RightMargin>0.5in</RightMargin>
+    <TopMargin>0.5in</TopMargin>
+    <BottomMargin>0.5in</BottomMargin>
+  </Page>
 </Report>

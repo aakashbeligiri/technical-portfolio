@@ -1,41 +1,41 @@
 # Technical Portfolio
 
-A responsive technical portfolio by Aakash Beligiri, Senior .NET Developer, with an independent Employee Management and Reporting System built around synthetic records.
+A responsive portfolio and independent Employee Management and Reporting System demonstration by Aakash Beligiri. The system uses synthetic employee data. The website is static: interactive browser examples do not connect to SQL Server, SSRS, SSIS, or the API project.
 
-## Run locally
+## Run the website locally
 
-Run `./run-local.ps1` from this folder with Node.js installed, then open `http://localhost:8000`. The included static server enables the browser clipboard feature. Python can also serve the site; opening `index.html` directly may disable clipboard access.
+Run `./run-local.ps1` from this directory with Node.js installed, then open `http://localhost:8000`.
 
-## Demonstration project
+## SQL Server samples
 
-The interactive site includes employee search and department filters, salary totals, an accessible form, attendance report preview, and ETL validation simulation. All employee records are synthetic. Browser interactions demonstrate client-side behavior and do not connect to SQL Server, SSRS, SSIS, or an ASP.NET service.
+Use a disposable SQL Server 2019+ development instance. In SSMS, run `samples/sql/employee-demo.sql` to create the database and baseline schema, then `samples/sql/employee-advanced.sql` for parameterized search, reporting datasets, staging/audit objects, and the transactional import demonstration. Run `samples/ssrs/attendance-dataset.sql` for the attendance report procedure.
 
-## SQL Server
+For the large-data exercise, run `samples/sql/employee-benchmark-setup.sql` after the baseline setup. It creates 100,000 synthetic employee rows and 300,000 attendance rows. Then run `samples/sql/employee-benchmark-run.sql` with actual execution plans enabled. It sets `STATISTICS IO`, `STATISTICS TIME`, and `STATISTICS XML`; compare actual plans and the messages tab for both query forms. The included candidate index covers selected query columns, but its usefulness depends on workload and selectivity. No measured performance result is claimed: the scripts have not been run against an authenticated SQL Server connection in this environment.
 
-Open `samples/sql/employee-demo.sql` in SSMS and run it in a disposable development instance. It creates the `EmployeeDemo` database, Department, Employee, and Attendance tables, sample rows, a parameterized paging procedure, a reporting view, attendance aggregation, ranking/window-function examples, SARGable date filters, indexes, and transaction error handling.
-
-The script needs permission to create a database and objects. Review it before use in a shared environment. The tuning walkthrough compares query shapes and describes measuring actual plans, logical reads, and CPU/elapsed time with `SET STATISTICS IO/TIME`. The sample dataset is too small for meaningful performance measurements; no timings or improvement percentages are claimed.
+See `samples/sql/performance-tuning.md` for the query-shape case study and `samples/sql/blocking-deadlocks-parameter-sniffing.md` for production investigation examples. The benchmark data setup is repeatable only after cleaning up the reserved synthetic employee ID range; cleanup statements are commented at the bottom of its setup script.
 
 ## SSRS
 
-`samples/ssrs/` includes a parameterized attendance dataset and an RDL starter. The RDL is XML-well-formed but has not been validated or deployed in SSRS. Open it with Report Builder or Visual Studio and the Reporting Services Projects extension, configure the shared data source, then verify parameter mapping, rendering, export, and permissions in a test environment. The website's report preview is browser-based and is not an SSRS runtime.
+`samples/ssrs/` includes employee details, department salary summary, and attendance RDLs, plus their dataset procedures and a setup/validation guide. Dataset columns, stored procedure names, and report parameters are aligned. Status text in the employee and attendance reports has supplementary conditional text color. RDL files are XML-well-formed but have not been validated in Report Builder/Visual Studio, previewed, or deployed to SSRS. No data-source credentials are included.
 
 ## SSIS
 
-`samples/ssis/ssis-implementation-guide.md` outlines a CSV-to-staging workflow with conversion, validation, lookup, reject handling, and transactional promotion. The CSVs contain synthetic valid and invalid examples. No DTSX package is included, and the workflow has not been executed in SSIS. Build and test it with the SSIS Projects extension and a SQL Server/SSIS Catalog environment.
+`samples/ssis/ssis-implementation-guide.md` describes a CSV-to-staging ETL design, including conversion, lookup, derived values, conditional routing, duplicate handling, rejected rows, audit counts, and transactional promotion. `samples/sql/employee-advanced.sql` contains the executable SQL staging/promotion portion and `data/employees-rejected.csv` is a synthetic rejected-row example. No DTSX package was available or executed; the website ETL preview is explicitly a browser simulation.
 
-## .NET and Azure DevOps
+## ASP.NET Core API
 
-`samples/dotnet/EmployeeEndpoints.cs` shows an asynchronous minimal API endpoint using a repository dependency and standard HTTP responses. It is a focused code example, not a complete running service. `samples/devops/azure-pipelines.yml` demonstrates restore, build, and test steps; adapt it to a solution and test project.
+`samples/dotnet/EmployeeDemo.Api/` contains a small .NET 10 minimal API using asynchronous parameterized SQL access, dependency injection, validation, Problem Details, and structured logging. Run `employee-demo.sql` and `employee-advanced.sql` first. Set `ConnectionStrings__EmployeeDemo` in the environment to a development-only SQL Server connection string, then run `dotnet run --project samples/dotnet/EmployeeDemo.Api`. Create requests require an explicit positive `EmployeeId` because the demonstration schema uses a non-identity key. This project has not been exercised against a live database here.
 
-## Accessibility
+Unit tests for request validation are in `samples/dotnet/EmployeeDemo.Api.Tests/`; `dotnet test` completed successfully with 2 passing tests. They do not test database integration. The API is a sample service, not a production-ready authenticated application.
 
-I have implemented WCAG 2.1 AA practices and performed manual JAWS testing for government applications. This site uses semantic landmarks, a skip link, labeled controls, keyboard-operable interactions, visible focus, table captions and headers, and status messages. I have not completed a full accessibility audit of the site and do not claim full WCAG conformance. For further review, test with axe or WAVE, navigate with the keyboard, and check screen-reader output with NVDA or JAWS.
+## Front end and accessibility
 
-## Validation status
+The site demonstrates semantic HTML, a skip link, labeled controls, keyboard-visible focus, accessible table structure, live updates, and form validation. The site was audited locally with axe-core 4.14.1 against WCAG 2.0/2.1 A and AA tags at desktop and mobile viewports. The committed `tests/accessibility/results.json` and `docs/accessibility-test-results.md` record the results and scope. Automated checks are not a conformance determination; no screen-reader audit of this site is claimed. I have professional experience implementing WCAG 2.1 AA practices and testing with JAWS for government applications.
 
-The browser search, department filter, ETL preview, accessible form validation, and code-copy interaction have been checked locally. JavaScript syntax and local file delivery were checked. SQL execution, measured query performance, SSRS rendering, SSIS package execution, .NET service behavior, and full WCAG conformance have not been validated in their target environments.
+`samples/accessibility-patterns.md` contains focused before/after examples. `samples/frontend/portfolio-layout.scss` is a standalone example of variables, mixins, responsive layout, and focus styling. `tests/accessibility/` contains the reproducible Playwright/axe browser test harness; from that folder, run `npm ci` and `npm test` with Chrome available. Set `CHROME_PATH` if Chrome is installed elsewhere.
 
-## GitHub Pages
+## CI and validation
 
-The site is a static HTML, CSS, and JavaScript project and can be hosted from the repository root. In repository Settings → Pages, choose deployment from the `main` branch and `/ (root)`, then wait for the Pages build to complete. The repository does not include contact details or proprietary client code.
+`samples/devops/azure-pipelines.yml` is an example pipeline. See `docs/accessibility-test-results.md` for the current browser audit, and use the target tools/environment to validate SQL execution, RDL rendering, and SSIS behavior before relying on those runtime results. The local test results file does not imply that SQL Server, SSRS, or SSIS were available.
+
+The public Pages site is hosted at [aakashbeligiri.github.io/technical-portfolio](https://aakashbeligiri.github.io/technical-portfolio/). All demo data is synthetic, and the source contains no credentials or proprietary client code.

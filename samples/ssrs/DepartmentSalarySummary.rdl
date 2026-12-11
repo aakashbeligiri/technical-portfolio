@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="EmployeeDemo">
+      <DataSourceReference>EmployeeDemo</DataSourceReference>
+      <DataSourceID xmlns="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">309d9bff-0092-4fdb-a823-92f365cdc1e8</DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="ReportData">
+      <Query>
+        <DataSourceName>EmployeeDemo</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@DepartmentId">
+            <Value>=Parameters!DepartmentId.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.Report_DepartmentSalary</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="DepartmentId">
+          <DataField>DepartmentId</DataField>
+        </Field>
+        <Field Name="DepartmentName">
+          <DataField>DepartmentName</DataField>
+        </Field>
+        <Field Name="EmployeeCount">
+          <DataField>EmployeeCount</DataField>
+        </Field>
+        <Field Name="ActiveEmployeeCount">
+          <DataField>ActiveEmployeeCount</DataField>
+        </Field>
+        <Field Name="ActiveSalaryTotal">
+          <DataField>ActiveSalaryTotal</DataField>
+        </Field>
+        <Field Name="ActiveAverageSalary">
+          <DataField>ActiveAverageSalary</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="DepartmentId">
+      <DataType>Integer</DataType>
+      <Nullable>true</Nullable>
+      <Prompt>Department ID (optional)</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Body>
+    <ReportItems>
+      <Textbox Name="ReportTitle">
+        <Value>Department Salary Summary</Value>
+        <Top>0.1in</Top>
+        <Left>0.1in</Left>
+        <Height>0.35in</Height>
+        <Width>7in</Width>
+        <Style>
+          <Color>#142D4E</Color>
+          <FontSize>18pt</FontSize>
+          <FontWeight>Bold</FontWeight>
+        </Style>
+      </Textbox>
+      <Tablix Name="ReportTable">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>2in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.28in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderDepartmentName">
+                      <Value>Department</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderEmployeeCount">
+                      <Value>Employees</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderActiveEmployeeCount">
+                      <Value>Active</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderSalaryTotal">
+                      <Value>Active salary total</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HeaderAverage">
+                      <Value>Active average</Value>
+                      <Style>
+                        <BackgroundColor>#142D4E</BackgroundColor>
+                        <Color>#FFFFFF</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupLabel">
+                      <Value>=Fields!DepartmentName.Value</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank1">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank2">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank3">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="GroupBlank4">
+                      <Value>=""</Value>
+                      <Style>
+                        <BackgroundColor>#E8EEF3</BackgroundColor>
+                        <Color>#142D4E</Color>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.24in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailDepartmentName">
+                      <Value>=Fields!DepartmentName.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailEmployeeCount">
+                      <Value>=Fields!EmployeeCount.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailActiveEmployeeCount">
+                      <Value>=Fields!ActiveEmployeeCount.Value</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailSalaryTotal">
+                      <Value>=FormatCurrency(Fields!ActiveSalaryTotal.Value,0)</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="DetailAverage">
+                      <Value>=FormatCurrency(Fields!ActiveAverageSalary.Value,0)</Value>
+                      <Style>
+                        <BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F3F6F9", "#FFFFFF")</BackgroundColor>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+              <RepeatOnNewPage>true</RepeatOnNewPage>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="GroupDepartmentName">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!DepartmentName.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Details" />
+                </TablixMember>
+              </TablixMembers>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>ReportData</DataSetName>
+        <Top>0.55in</Top>
+        <Left>0.1in</Left>
+        <Height>0.77in</Height>
+        <Width>7in</Width>
+      </Tablix>
+    </ReportItems>
+    <Height>1.5in</Height>
+    <Style />
+  </Body>
+  <Width>7.5in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.5in</LeftMargin>
+    <RightMargin>0.5in</RightMargin>
+    <TopMargin>0.5in</TopMargin>
+    <BottomMargin>0.5in</BottomMargin>
+  </Page>
+</Report>

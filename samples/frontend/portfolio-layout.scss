@@ -1,0 +1,22 @@
+$navy: #142d4e;
+$focus: #b54708;
+$breakpoint-tablet: 48rem;
+
+@mixin visible-focus {
+  &:focus-visible {
+    outline: 3px solid $focus;
+    outline-offset: 3px;
+  }
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1rem;
+
+  a, button, input, select { @include visible-focus; }
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}

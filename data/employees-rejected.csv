@@ -1,0 +1,3 @@
+EmployeeId,Reason,SourceRowNumber
+1500001,Duplicate employee ID within import batch,2
+bad-id,Invalid employee ID; First name is required; Unknown department; Invalid hire date (use YYYY-MM-DD); Invalid salary,3

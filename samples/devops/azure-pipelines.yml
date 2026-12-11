@@ -14,21 +14,21 @@ steps:
 - task: UseDotNet@2
   inputs:
     packageType: sdk
-    version: 8.x
+    version: 10.x
 - task: DotNetCoreCLI@2
   displayName: Restore
   inputs:
     command: restore
-    projects: '**/*.sln'
+    projects: 'samples/dotnet/**/*.csproj'
 - task: DotNetCoreCLI@2
   displayName: Build
   inputs:
     command: build
-    projects: '**/*.sln'
+    projects: 'samples/dotnet/EmployeeDemo.Api.Tests/EmployeeDemo.Api.Tests.csproj'
     arguments: '--configuration $(buildConfiguration) --no-restore'
 - task: DotNetCoreCLI@2
   displayName: Test
   inputs:
     command: test
-    projects: '**/*Tests/*.csproj'
+    projects: 'samples/dotnet/EmployeeDemo.Api.Tests/EmployeeDemo.Api.Tests.csproj'
     arguments: '--configuration $(buildConfiguration) --no-build'

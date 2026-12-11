@@ -1,4 +1,7 @@
 node_modules/
+bin/
+obj/
+work/
 .DS_Store
 Thumbs.db
 *.log

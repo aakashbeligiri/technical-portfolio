@@ -1,9 +1,23 @@
-# SSRS attendance report
+# SSRS report samples
 
-I develop and maintain SSRS reports using parameterized datasets, T-SQL stored procedures, shared data sources, and subscriptions. These files provide a sample attendance report for the independent Employee Management and Reporting System demonstration.
+The three RDL files are illustrative starter reports for the synthetic `EmployeeDemo` database. Their dataset fields and parameters are aligned with the stored procedures listed below. The definitions are XML-well-formed, but have not been opened in Report Builder, schema-validated, rendered, or deployed to SSRS.
 
-Create a shared SQL Server data source targeting `EmployeeDemo`. Configure a stored procedure dataset for `dbo.Report_AttendanceSummary`, mapping `StartDate`, `EndDate`, and nullable `DepartmentId`. Group by department, sort by employee name, and display present and absent counts. Add text or an icon alongside conditional color so status is not conveyed by color alone. Validate CSV, Excel, and PDF output and access controls before deployment.
+| Report | Dataset procedure | Parameters | Report behavior |
+| --- | --- | --- | --- |
+| `EmployeeDetails.rdl` | `dbo.Report_EmployeeDetails` in `../sql/employee-advanced.sql` | Nullable `DepartmentId`, `Status`, `HireDateFrom`, `HireDateToExclusive` | Department grouping, employee detail rows, status and date filters, currency/date expressions |
+| `DepartmentSalarySummary.rdl` | `dbo.Report_DepartmentSalary` in `../sql/employee-advanced.sql` | Nullable `DepartmentId` | Department grouping and counts, active salary total and average expressions |
+| `AttendanceSummary.rdl` | `dbo.Report_AttendanceSummary` in `attendance-dataset.sql` | Required inclusive `StartDate` and `EndDate`, nullable `DepartmentId` | Department grouping, present/absent/recorded day counts |
 
-For performance, filter in SQL, return only required columns and rows, inspect the execution plan, and test parameter selectivity. Investigate missing parameters, credential failures, timeouts, subscriptions, and rendering size through report server logs and execution history.
+## Prepare and validate
 
-`AttendanceSummary.rdl` is an illustrative starter definition. Its XML is well-formed, but it has not been validated in Report Builder, Visual Studio, or SSRS and has not been deployed. It references a shared data source named `EmployeeDemo` and the procedure in `attendance-dataset.sql`.
+1. Run `samples/sql/employee-demo.sql`, `samples/sql/employee-advanced.sql`, then `attendance-dataset.sql` in a disposable SQL Server instance.
+2. Create a shared data source named `EmployeeDemo` in Report Server and configure credentials with least privilege. The RDL files reference this shared data source by name; no credentials are stored in the project.
+3. Open each RDL in Report Builder or Visual Studio with the Reporting Services Projects extension. Refresh dataset fields, confirm parameter nullability and data types, and inspect expressions and grouping.
+4. Preview with empty and selective parameters. Test page breaks, long text, empty departments, date boundaries, CSV/Excel/PDF exports, access controls, and subscriptions before deployment.
+5. Deploy to a non-production folder and verify data-source bindings, execution logs, and report execution history.
+
+## Troubleshooting
+
+For timeouts, first reproduce with the same parameters and inspect the SQL execution plan, row counts, and reads. Check data-source connectivity and permissions, parameter mapping (especially nullable values and the exclusive hire-date upper bound), report-server logs, subscription history, and rendering size. Increase timeouts only after the underlying query and rendering behavior are understood.
+
+Text values communicate report status; any conditional color is supplementary. The site's attendance preview is a browser simulation and is not rendered by SSRS.

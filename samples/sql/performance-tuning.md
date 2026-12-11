@@ -27,15 +27,15 @@ WHERE DepartmentId=@DepartmentId
   AND HireDate >= @StartDate AND HireDate < @EndDate;
 ```
 
-One index candidate for this access pattern is:
+One covering index candidate for this access pattern is. It includes every selected column so the query can avoid key lookups when the optimizer finds the index selective and the sort cost acceptable:
 
 ```sql
 CREATE INDEX IX_Employee_Department_HireDate_FirstName
 ON dbo.Employee(DepartmentId,HireDate,FirstName)
-INCLUDE(LastName);
+INCLUDE(LastName,EmployeeId);
 ```
 
-Choose index order based on selectivity, sorting, and competing workloads. Test candidates rather than adding every suggested index. For arbitrary substring search, consider full-text search or another search design; a regular B-tree does not make `%term%` efficient.
+The reproducible 100,000-row setup creates a covering candidate for the benchmark query. Compare it with the actual plan and reads before deciding whether to keep it. Choose index order based on selectivity, sorting, and competing workloads. Test candidates rather than adding every suggested index. For arbitrary substring search, consider full-text search or another search design; a regular B-tree does not make `%term%` efficient.
 
 ## Measure and validate
 
